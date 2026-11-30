@@ -157,6 +157,10 @@
   .reef-cta{display:inline-flex;align-items:center;gap:20px;margin-top:30px;text-decoration:none;font-stretch:125%;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
   .reef-cta .arrow{margin-top:0;width:80px}
   .reef-nav{position:absolute;left:50%;bottom:calc(var(--gutter) - 10px);transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:3}
+  .slide.shade::before{background:linear-gradient(90deg,rgba(6,22,34,.9) 0%,rgba(6,22,34,.72) 45%,rgba(6,22,34,.15) 85%),linear-gradient(180deg,rgba(6,22,34,0) 60%,rgba(6,22,34,.6) 100%)}
+  .slide-ctas{display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);flex-wrap:wrap;margin-top:30px}
+  .slide-ctas .btn-solid{display:inline-block;text-decoration:none}
+  .slide-note{font-size:15px;font-weight:300;color:var(--mist)}
   .reef-btn{background:transparent;border:1px solid rgba(238,241,242,.45);border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center;color:var(--snow);letter-spacing:0}
   .reef-btn:hover{background:rgba(238,241,242,.12)}
   .reef-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -276,41 +280,86 @@
   <section class="reef" id="roatan" aria-roledescription="carousel" aria-label="Roatán Freediving expedition">
     <div class="reef-track" tabindex="0">
 
-      <article class="slide" aria-roledescription="slide" aria-label="1 of 4">
+      <article class="slide" aria-roledescription="slide" aria-label="1 of 7">
         <img class="bg" src="assets/roatan/cover.jpg" alt="A freediver descending head first into deep blue water">
         <div class="slide-copy">
           <p class="kicker">March 21 to 25, 2027<span>|</span>Roatán, Honduras</p>
           <h2 class="display">Roatán Freediving</h2>
           <p class="lede">The next Unbound Ventures expedition. Explore crystal clear depths on the Great Mayan Reef using only the power of your breath.</p>
+          <div class="slide-ctas">
+            <a class="btn-solid" href="/reserve">Reserve your spot</a>
+            <span class="slide-note">$1,800 deposit holds your place</span>
+          </div>
         </div>
       </article>
 
-      <article class="slide" aria-roledescription="slide" aria-label="2 of 4">
+      <article class="slide" aria-roledescription="slide" aria-label="2 of 7">
         <img class="bg" src="assets/roatan/reef-rays.jpg" alt="A freediver gliding through sun rays above the reef">
         <div class="slide-copy">
-          <h3 class="display">Master freediving on one of the world's most pristine reefs</h3>
-          <p class="lede">Five days of AIDA certified freediving training, plus Unbound breathwork, recovery and mindset sessions. A tropical reset at the end of winter.</p>
+          <p class="kicker">The Expedition</p>
+          <h3 class="display">One breath. Five days. A new depth.</h3>
+          <p class="lede">Learn to dive on a single breath in some of the clearest water in the Caribbean. You train with the Roatán Freediving School, stay at Luna Beach Resort between West End and West Bay, and leave with your AIDA 2 certification.</p>
+          <p class="lede">Built for athletes, not tourists. Breathwork, recovery and mindset sessions run alongside the course, and we finish the week with Roatán's reef sharks.</p>
         </div>
       </article>
 
-      <article class="slide slide-days" aria-roledescription="slide" aria-label="3 of 4">
-        <img class="bg" src="assets/roatan/cover.jpg" alt="">
+      <article class="slide shade" aria-roledescription="slide" aria-label="3 of 7">
+        <img class="bg" src="assets/roatan/school-crew.jpg" alt="The Roatán Freediving School crew together on their dive boat" style="object-position:center 40%">
+        <div class="slide-copy">
+          <p class="kicker">Your Coaches<span>|</span>Roatán Freediving School</p>
+          <h3 class="display">Train where the world competes</h3>
+          <p class="lede">The Roatán Freediving School and Training Center runs our course. These are the people who set up world record dives.</p>
+          <ul class="incl">
+            <li>Founded the Caribbean Cup in 2013 and has run it every year since</li><li>Five World Championships hosted, including AIDA 2017</li><li>Host of the 2027 CMAS Depth World Championship, August 3 to 15</li><li>Safety and judging teams recognized by AIDA International and CMAS for record attempts</li>
+          </ul>
+          <a class="reef-cta" href="https://www.roatanfreediving.com/" target="_blank" rel="noopener">Meet the school <svg class="arrow" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="118" y2="7"/><polyline points="111,1 118,7 111,13"/></svg></a>
+        </div>
+      </article>
+
+      <article class="slide shade" aria-roledescription="slide" aria-label="4 of 7">
+        <img class="bg" src="assets/roatan/luna-beach.jpg" alt="Aerial view of Luna Beach Resort on a sandy beach with its private dock and turquoise water">
+        <div class="slide-copy">
+          <p class="kicker">Your Home Base</p>
+          <h3 class="display">Luna Beach Resort</h3>
+          <p class="lede">A boutique beachfront resort on a quiet stretch of sand between West End and West Bay, minutes from the dive sites.</p>
+          <ul class="incl">
+            <li>Rated 4.8 on Tripadvisor, with a 2026 Travelers' Choice award</li><li>Three restaurants: The Chef's Table, Luna Beach Bar and Grill, and Luna Bean Café</li><li>Private dock, pool and fitness center</li><li>Snorkeling right off the beach</li>
+          </ul>
+          <a class="reef-cta" href="https://lunabeach.net/" target="_blank" rel="noopener">See the resort <svg class="arrow" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="118" y2="7"/><polyline points="111,1 118,7 111,13"/></svg></a>
+        </div>
+      </article>
+
+      <article class="slide slide-days" aria-roledescription="slide" aria-label="5 of 7">
+        <img class="bg" src="assets/roatan/line-training.jpg" alt="">
         <div class="slide-copy days">
-          <div><h4>Day 1</h4><ul><li>Exploration breathwork and mobility session</li><li>Welcome ceremony and dinner with Unbound coaches and the crew</li></ul></div>
-          <div><h4>Day 2</h4><ul><li>Unbound breathwork and functional movement session</li><li>Pool training: static apnea and safety fundamentals</li><li>First open water dives, 10 to 15 meters</li><li>Guest speaker on freediving mindset and breath control</li></ul></div>
-          <div><h4>Day 3</h4><ul><li>Open water line diving intro</li><li>First reef dive</li><li>Special guest speaker</li></ul></div>
-          <div><h4>Day 4</h4><ul><li>Dive among the sharks of Roatán's reefs</li><li>Final max line dives and rescue skills training</li></ul></div>
-          <div><h4>Day 5</h4><ul><li>Explore the island of Roatán</li><li>Final Unbound performance session</li><li>Expedition debrief and AIDA 2 certification</li><li>Closing ceremony</li></ul></div>
+          <div><h4>Day 1</h4><ul><li>Private pickup at Roatán International Airport and transfer to Luna Beach Resort</li><li>Check in and first swim off the private dock</li><li>Welcome dinner and course orientation with the Roatán Freediving School team</li></ul></div>
+          <div><h4>Day 2</h4><ul><li>Dynamic and static apnea: breathing, relaxation and finning technique</li><li>Snorkel, paddleboard or recover by the pool</li><li>Practical workshop, then group dinner</li></ul></div>
+          <div><h4>Day 3</h4><ul><li>First open water session: duck dives, equalization, safety and rescue</li><li>Shark dive with Caribbean reef sharks</li><li>Practical workshop</li></ul></div>
+          <div><h4>Day 4</h4><ul><li>Second open water session and depth progression</li><li>AIDA 2 final exam</li><li>Certification celebration and farewell dinner</li></ul></div>
+          <div><h4>Day 5</h4><ul><li>Sunrise breathwork and mobility, then breakfast</li><li>Check out and private transfer to the airport</li></ul></div>
         </div>
       </article>
 
-      <article class="slide" aria-roledescription="slide" aria-label="4 of 4">
+      <article class="slide shade" aria-roledescription="slide" aria-label="6 of 7">
+        <img class="bg" src="assets/roatan/dive-boat.jpg" alt="Freedivers training at the surface beside the dive boat off Roatán">
+        <div class="slide-copy">
+          <p class="kicker">Everything handled<span>|</span>All you do is breathe</p>
+          <h3 class="display">What is included</h3>
+          <ul class="incl">
+            <li>Four nights at Luna Beach Resort, double occupancy</li><li>All meals, Day 1 dinner to Day 5 breakfast</li><li>Full AIDA 2 course and certification fee</li><li>Freediving equipment for the course</li><li>Shark dive</li><li>Private airport transfers on Roatán</li><li>Unbound breathwork, recovery and mindset sessions</li>
+          </ul>
+          <p class="lede">Not included: international airfare, travel insurance (required), alcohol, gratuities, optional excursions and the single room supplement.</p>
+        </div>
+      </article>
+
+      <article class="slide" aria-roledescription="slide" aria-label="7 of 7">
         <img class="bg" src="assets/roatan/surface-diver.jpg" alt="A freediver rising toward the surface trailing bubbles">
         <div class="slide-copy">
-          <p class="kicker">Unbound Ventures</p>
-          <h3 class="display">Great Mayan Reef</h3>
-          <p class="lede">March 21 to 25, 2027<span>|</span>Roatán, Honduras</p>
-          <a class="reef-cta" href="#join">Apply now <svg class="arrow" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="118" y2="7"/><polyline points="111,1 118,7 111,13"/></svg></a>
+          <p class="kicker">Expedition Price</p>
+          <h3 class="display">$3,000 per person</h3>
+          <p class="lede">Double occupancy, all inclusive as listed. A $1,800 deposit holds your place, with the balance due 60 days before arrival.</p>
+          <p class="lede">For comfortable swimmers 18 and up who can swim 200 m without stopping. No freediving or scuba experience needed. Spots are limited to keep coaching ratios small and every dive supervised.</p>
+          <a class="reef-cta" href="/reserve">Reserve your spot <svg class="arrow" viewBox="0 0 120 14" aria-hidden="true"><line x1="0" y1="7" x2="118" y2="7"/><polyline points="111,1 118,7 111,13"/></svg></a>
         </div>
       </article>
     </div>
