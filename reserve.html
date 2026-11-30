@@ -69,7 +69,7 @@
 <main>
   <div class="card">
     <h1>Reserve your spot</h1>
-    <p class="intro">Roatán Freediving, March 21 to 25, 2027. A $1,800 deposit holds your place, with the balance due 60 days before arrival. Fill in your details, then you will be taken to our secure payment page to pay the deposit.</p>
+    <p class="intro">Roatán Freediving, March 21 to 25, 2027. A $1,800 deposit holds your place, with the balance due 60 days before arrival. Fill in your details and we will email you an invoice for the deposit.</p>
 
     <form id="reserve" novalidate>
       <div>
@@ -125,16 +125,14 @@
         </select>
       </div>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit">Continue to deposit</button>
+      <button type="submit">Submit registration</button>
       <p class="form-note" id="form-note" role="status"></p>
     </form>
   </div>
 </main>
 
 <script>
-  // Deposit payment link (Chase).
-  const QB_DEPOSIT_URL = 'https://payments.chase.com?invid=5xzrAnGT8ncKSiE';
-  // Details are emailed to Unbound through FormSubmit, then the guest is sent to the deposit payment page.
+  // Registrations are emailed to Unbound through FormSubmit; Eric follows up with a deposit invoice.
   const form = document.getElementById('reserve');
   const note = document.getElementById('form-note');
   form.addEventListener('submit', async e => {
@@ -148,7 +146,7 @@
     const btn = form.querySelector('button');
     const d = Object.fromEntries(new FormData(form));
     if (d._honey) return;
-    btn.disabled = true; note.textContent = 'Saving your spot...';
+    btn.disabled = true; note.textContent = 'Sending your registration...';
     try {
       const res = await fetch('https://formsubmit.co/ajax/botsford.eric@gmail.com', {
         method: 'POST',
@@ -161,23 +159,18 @@
           'Zip Code': d.zip,
           'Expedition': d.expedition_interest,
           'Roommate request or questions': d.message || '',
-          'Status': 'Sent to Chase payment page for $1,800 deposit',
+          'Status': 'Needs $1,800 deposit invoice',
           _replyto: d.email,
-          _subject: 'New deposit reservation: ' + d.first_name + ' ' + d.last_name + ' (Roatán)',
+          _subject: 'New Roatán registration: ' + d.first_name + ' ' + d.last_name,
           _template: 'table',
           _captcha: 'false'
         })
       });
       if (!res.ok) throw new Error(res.status);
-      if (QB_DEPOSIT_URL) {
-        note.textContent = 'Thanks, ' + d.first_name + '. Taking you to the deposit page...';
-        window.location.href = QB_DEPOSIT_URL;
-      } else {
-        note.textContent = 'Thanks, ' + d.first_name + '. We have your details and will email your deposit link shortly.';
-        form.reset();
-      }
+      note.textContent = 'Thanks, ' + d.first_name + '. Your registration is in. We will email your deposit invoice shortly.';
+      form.reset();
     } catch (err) {
-      note.textContent = "Your reservation didn't go through. Check your connection and try again, or email botsford.eric@gmail.com.";
+      note.textContent = "Your registration didn't go through. Check your connection and try again, or email botsford.eric@gmail.com.";
     } finally { btn.disabled = false; }
   });
 </script>
